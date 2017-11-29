@@ -1,30 +1,30 @@
-This page contains everything you need to know about the **camera**. 
+﻿这个页面包括了关于**相机**的全部。
 
-## Definitions
+## 定义
 
-**Camera** is operated by a player. **Camera** has following attributes: 
+**相机**是由一个玩家操作的。**相机**有以下属性：
 
-- Position (`x`, `y` and `z`)
-- Angle (`yaw`, `pitch` and `roll`)
-- *Field-Of-View* (FOV)
+- 位置 (`x`, `y` 和 `z`)
+- 角度 (`yaw`, `pitch` 和 `roll`)
+- *视场角* (FOV)
 
-**Camera profile** is a list of *camera fixtures*. They're saved on the server in world's `aperture/cameras` folder or in `config/aperture/cameras/`, and they can be loaded on the client.
+**相机配置**是*相机关键点*的列表。他们在地图的 `aperture/cameras` 文件夹或者 `config/aperture/cameras` 以可以被客户端加载的形式保存着。
 
-**Camera fixture** is a building block in *camera profile* that defines the camera behavior.
+**相机关键点**是*相机配置*的重要组成部分，它描述了相机要做的事情。
 
-**Camera modifier** is a modular block which can be added to *camera fixture* to post-process fixture's behavior. You can add multiple *camera modifiers*. 
+**相机调整器**是一个用于处理*相机关键点*输出的模块。你可以添加多个*相机调整器*。
 
-All of the *camera fixtures* have duration. Duration is measured in tick units. There are `20` ticks in one second. 
+所有的*相机关键点*都有持续时间。持续时间是以Tick为单位。一秒钟有 `20` 个tick。
 
-## Camera fixtures
+## 相机关键点
 
-There are several types of *camera fixtures* present in Aperture. To be exact, there are, in total, 5 types of *camera fixtures*:
+在Aperture里目前有一些*相机关键点*的类型。实话实说，这里总共有5种：
 
-- **Idle** camera fixture – a static *camera fixture* that stands still (i.e. idling).
-- **Path** camera fixture – a *camera fixture* which consist from multiple points. It moves from first point to the last point for a given amount of *ticks* set by its *duration* and *interpolation* method.
-- **Look** camera fixture – a static *camera fixture* which is always **looking** toward given entity.
-- **Follow** camera fixture – a *camera fixture* which locks on the entity from specified angle and offset and keeps in that locked position for given *duration*.
-- **Circular** camera fixture – a *camera fixture* which works similar to those rotating car expo platforms on which cars are presented. Basically it rotates around given point always looking in the direction of that point.
+- **静止** 相机关键点 – 什么都不做，就定在那里。
+- **路径** 相机关键点 – 一个包含着多个节点的*相机关键点*。它会让相机以给定的*tick 持续长度*和*插值*，从第一个点运动到最后一个点。
+- **跟着看** 相机关键点 – 锁定相机的位置，但随着给定的实体跟着看。
+- **跟着走** 相机关键点 – 锁定相机的方位，跟着实体走。
+- **环形** 相机关键点 – a *camera fixture* which works similar to those rotating car expo platforms on which cars are presented. Basically it rotates around given point always looking in the direction of that point.
 
 ## Camera modifiers
 
