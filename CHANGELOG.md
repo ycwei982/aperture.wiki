@@ -12,22 +12,22 @@ Aperture的更新日志。
 * 加入了相机调整器：
     * 摇晃调整器 – 可以应用不同种类的相机摇晃
     * 数学调整器 – 允许用户去自定义一个数学等式来让相机按照它执行动作
-    * Look modifier – just like look fixture, but as modifier
-    * Follow modifier – just like follow fixture, but as modifier
-    * Translate modifier – translates the fixture by XYZ
-    * Angle modifier – modify the angle
-    * Orbit modifier – revolves around given entity, can also copy entity's rotation
-* Added `default` camera profile to camera editor for easier setup
-* Added rewind (going to `0` frame) when camera playback reaches the end
-* Added renaming of camera profiles in profile manager
-* Added `Ctrl + S` saving shortcut to camera editor
-* Changed color of highlighted point to a darker shade
-* Fixed CFM mirror camera orientation problem
-* Fixed scrubbing event not getting sent when pressing points in path fixture
-* Fixed server camera profiles not getting loaded into current camera editor camera profile
-* Fixed the way camera playback was working (it was fundamentally wrong)
-* Refactored camera fixture and modifier registration (modders can use an API to add their own fixtures or modifiers)
-* Switched camera profile rendering to a config option
+    * 看调整器 – 就像跟着看关键点，只不过是个调整器
+    * 跟踪调整器 – 就像跟着走关键点，只不过是个调整器
+    * 翻译调整器 – 直接相对地调节关键点位置
+    * 角度调整器 – 调整角度
+    * 轨道调整器 – 围绕给定的实体转，可以复制实体的旋转角度
+* 加入了 `default` 相机配置，用于更快上手开工
+* 加入了当回放结束后，归零（跳转到第 `0` 帧）的功能
+* 加入了在配置管理器中重命名相机配置的功能
+* 加入了在相机编辑器中按下 `Ctrl + S` 来保存的快捷键
+* 改变了选中的关键点的颜色，变得更深
+* 修复了CFM镜像相机方向的问题
+* 修复了拖动事件（**CameraEditorScrubbedEvent**) 在点按路径关键点中的路径节点时不广播的问题
+* 修复了服务器相机配置，不被加载到当前相机编辑器的问题
+* 修复了相机配置的工作方式（是个根本性的错误）
+* 重构了相机关键点和调整器的激活方式（modder们可以用一个API来加入他们自己定制的关键点或调整器）
+* 切换了相机配置渲染出来设置的身份到一个选项
 
 ## Aperture 1.0.1
 
