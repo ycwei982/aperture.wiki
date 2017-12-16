@@ -1,17 +1,17 @@
-# Change Log
+# 更新日志
 
-Aperture's change log.
+Aperture的更新日志。
 
 ## Aperture 1.1
 
-This update fixes a lot of issues and adds few features to camera editor, and introduces camera modifiers. Camera modifiers are special camera behavior modifiers which can be added to camera fixtures. They can process fixture's output in a lot of different ways like shaking camera, looking or following an entity (while still be in the path), apply math formulas and much more!
+本次更新修复了大量问题，并添加了一些功能到相机编辑器，在此还特别推出了相机调整器。相机调整器是特殊的相机调整行为方式。它们可以许多不同的方式处理关键点的输出，比如摇摆相机，看着或者跟着一个实体（就算还在路径里），应用数学表达式和更多！
 
-* Added a camera option in camera editor to display camera properties (during camera playback or sync mode)
-* Added a trackpad field to change current frame in the camera editor
-* Added `/aperture play` command (which can be used to force play a camera profile on the server side)
-* Added camera modifiers
-    * Shake modifier – can apply different kinds of shake to the camera
-    * Math modifier – allows users to specify a math equation which will modify camera based on that equation
+* 加入了在相机编辑器里的相机选项来显示相机属性（在播放或同步模式中）
+* 加入了一个用于修改在相机配置里当前帧的（拖动）轨迹板
+* 加入了 `/aperture play` 命令（可以用于在服务器这强制播放一个相机配置）
+* 加入了相机调整器：
+    * 摇晃调整器 – 可以应用不同种类的相机摇晃
+    * 数学调整器 – 允许用户去自定义一个数学等式来让相机按照它执行动作
     * Look modifier – just like look fixture, but as modifier
     * Follow modifier – just like follow fixture, but as modifier
     * Translate modifier – translates the fixture by XYZ
@@ -31,7 +31,7 @@ This update fixes a lot of issues and adds few features to camera editor, and in
 
 ## Aperture 1.0.1
 
-This is a small patch update that aims to improve capabilities of the camera editor by adding some new features and fixing some bugs.
+这是一个针对于相机编辑器的功能更新，且修复了一些bug。
 
 <a href="https://youtu.be/y7-WsAq6Vlg"><img src="https://img.youtube.com/vi/y7-WsAq6Vlg/0.jpg"></a>
 
