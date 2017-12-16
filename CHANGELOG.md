@@ -7,7 +7,7 @@ Aperture's change log.
 This update fixes a lot of issues and adds few features to camera editor, and introduces camera modifiers. Camera modifiers are special camera behavior modifiers which can be added to camera fixtures. They can process fixture's output in a lot of different ways like shaking camera, looking or following an entity (while still be in the path), apply math formulas and much more!
 
 * Added a camera option in camera editor to display camera properties (during camera playback or sync mode)
-* Added a trackpad field to change current frame in the camera editor 
+* Added a trackpad field to change current frame in the camera editor
 * Added `/aperture play` command (which can be used to force play a camera profile on the server side)
 * Added camera modifiers
     * Shake modifier – can apply different kinds of shake to the camera
@@ -33,26 +33,26 @@ This update fixes a lot of issues and adds few features to camera editor, and in
 
 This is a small patch update that aims to improve capabilities of the camera editor by adding some new features and fixing some bugs.
 
-<a href="https://youtu.be/y7-WsAq6Vlg"><img src="https://img.youtube.com/vi/y7-WsAq6Vlg/0.jpg"></a> 
+<a href="https://youtu.be/y7-WsAq6Vlg"><img src="https://img.youtube.com/vi/y7-WsAq6Vlg/0.jpg"></a>
 
-* Added shortcuts in the camera editor:
-    * `D` – deselect current camera fixture
-    * `S` – toggle sync option
-    * `F` – toggle flight mode option
-    * `Space` – play/pause
-    * `C` – copy player's position
-    * `M` – move duration to cursor
-    * `Left Arrow` & `Right Arrow` – to move next or previous frame
-    * `Left Arrow` & `Right Arrow` while holding Shift – to move to next or previous fixture
-* Added indicators for sync and flight mode
-* Added path fixture to set per point duration
-* Allow to use `Enter` to create a new camera profile in profiles manager
-* Allow to fly in camera editor (flight mode)
-* Allow camera to surpass 90 degree limit (in camera runner)
-* Convert camera networking code from JSON to ByteBuf
-* Improved sync feature – doesn't teleport the user straight away, only after the user will scrub the timeline
-* Return user back to his previous game mode
-* Send `CameraEditorScrubbedEvent` only when scrub was actually (or it was indirect, like from the jump buttons) scrubbed by the user
+* 添加了这些快捷键：
+  * `D` - 取消选择当前相机关键点
+  * `S` - 开关同步(Sync)功能
+  * `F` - 开关飞行(Flight)模式
+  * 空格 - 播放/暂停
+  * `C` - 复制玩家当前所在的位置
+  * `M` - 移动持续长度到光标处
+  * 左键和右键 - 一帧一帧的移动光标
+  * 按住`Shift`时的左键和右键 - 移动到上一个或下一个关键点
+  * 添加了同步功能和飞行模式的指示器
+  * 添加了在路径相机关键点里，每个路径点的持续长度设定
+  * 在相机配置管理中，允许使用回车(`Enter`/`Return`)创建新相机配置
+* 允许在GUI相机编辑器飞行（飞行模式）
+* 允许相机超过90度的俯仰限制（就像过山车一样视角倒转）
+* 转换了相机工作数据，从`JSON`转换到了`ByteBuf`
+* 改进了同步功能 - 不会直接将玩家瞬移，仅当玩家拖动了时间线后才瞬移
+* 将玩家带回到上一个游戏模式
+* 如果玩家拖动了光标，将广播 **CameraEditorScrubbedEvent** 事件
 
 ## Aperture 1.0
 
@@ -60,7 +60,7 @@ First release of Aperture mod. This release has everything Blockbuster cameras h
 
 Its all features are frame based, meaning this camera mod would work perfectly with Minema mod and without it.
 
-<a href="https://youtu.be/F2LdjUH-4Qs"><img src="https://img.youtube.com/vi/F2LdjUH-4Qs/0.jpg"></a> 
+<a href="https://youtu.be/F2LdjUH-4Qs"><img src="https://img.youtube.com/vi/F2LdjUH-4Qs/0.jpg"></a>
 
 #### General
 
@@ -75,7 +75,7 @@ General features which were included in the first release. Following features ar
     * Look fixture – stationary camera fixture which looks on an entity specified by entity selector
     * Follow fixture – stationary camera fixture which sticks to an entity specified by entity selector
     * Circular fixture – camera which makes a circle around given point
-* Key bindings for positioning and rotating your player 
+* Key bindings for positioning and rotating your player
 * Smooth camera (vanilla cinematic camera alternative which is Minema-friendly)
 
 #### Commands
