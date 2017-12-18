@@ -24,7 +24,7 @@
 - **路径** 相机关键点 – 一个包含着多个节点的*相机关键点*。它会让相机以给定的*tick 持续长度*和*插值*，从第一个点运动到最后一个点。
 - **跟着看** 相机关键点 – 锁定相机的位置，但随着给定的实体跟着看。
 - **跟着走** 相机关键点 – 锁定相机的方位，跟着实体走。
-- **环形** 相机关键点 – a *camera fixture* which works similar to those rotating car expo platforms on which cars are presented. Basically it rotates around given point always looking in the direction of that point.
+- **环形** 相机关键点 – 像汽车展览会样子的相机，围绕着汽车转。简单说这个*相机关键点*会盯着给定的点盯着看，然后在圆上运动。
 
 ## Camera modifiers
 
