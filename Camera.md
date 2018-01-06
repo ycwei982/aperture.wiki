@@ -1,36 +1,36 @@
-﻿这个页面包括了关于**相机**的全部。
+﻿这个页面包括了关于 **相机** 的全部。
 
 ## 定义
 
-**相机**是由一个玩家操作的。**相机**有以下属性：
+**相机** 是由一个玩家操作的。**相机** 有以下属性：
 
 - 位置 (`x`, `y` 和 `z`)
 - 角度 (`yaw`, `pitch` 和 `roll`)
 - *视场角* (FOV)
 
-**相机配置**是*相机关键点*的列表。他们在地图的 `aperture/cameras` 文件夹或者 `config/aperture/cameras` 以可以被客户端加载的形式保存着。
+**相机配置** 是 *相机关键点* 的列表。他们在地图的 `aperture/cameras` 文件夹或者 `config/aperture/cameras` 以可以被客户端加载的形式保存着。
 
-**相机关键点**是*相机配置*的重要组成部分，它描述了相机要做的事情。
+**相机关键点** 是 *相机配置* 的重要组成部分，它描述了相机要做的事情。
 
-**相机调整器**是一个用于处理*相机关键点*输出的模块。你可以添加多个*相机调整器*。
+**相机调整器** 是一个用于处理 *相机关键点* 输出的模块。你可以添加多个 *相机调整器*。
 
-所有的*相机关键点*都有持续时间。持续时间是以Tick为单位。一秒钟有 `20` 个tick。
+所有的 *相机关键点* 都有持续时间。持续时间是以 Tick 为单位。一秒钟有 `20` 个 tick。
 
 ## 相机关键点
 
-在Aperture里目前有一些*相机关键点*的类型。实话实说，这里总共有5种：
+在 Aperture 里目前有一些 *相机关键点* 的类型。实话实说，这里总共有 5 种：
 
 - **静止** 相机关键点 – 什么都不做，就定在那里。
-- **路径** 相机关键点 – 一个包含着多个节点的*相机关键点*。它会让相机以给定的*tick 持续长度*和*插值*，从第一个点运动到最后一个点。
+- **路径** 相机关键点 – 一个包含着多个节点的 *相机关键点*。它会让相机以给定的 *tick 持续长度* 和 *插值*，从第一个点运动到最后一个点。
 - **跟着看** 相机关键点 – 锁定相机的位置，但随着给定的实体跟着看。
 - **跟着走** 相机关键点 – 锁定相机的方位，跟着实体走。
-- **环形** 相机关键点 – 像汽车展览会样子的相机，围绕着汽车转。简单说这个*相机关键点*会盯着给定的点盯着看，然后在圆上运动。
+- **环形** 相机关键点 – 像汽车展览会样子的相机，围绕着汽车转。简单说这个 *相机关键点* 会盯着给定的点盯着看，然后在圆上运动。
 
-## Camera modifiers
+## 相机调整器
 
-Here is a list of camera modifiers:
+这些是相机调整器的类型：
 
-- **Angle** modifier – adds specified angle values (`yaw`, `pitch`, `roll` and/or `fov`) to *camera fixture*'s result.
+- **角度** 调整器 – 在 *相机关键点* 最终输出上加入指定的绝对角度值（`偏航`，`俯仰`，adds specified angle values (`yaw`, `pitch`, `roll` and/or `fov`) to *camera fixture*'s result.
 - **Translate** modifier – adds specified coordinates (`x`, `y` and/or `z`) to *camera fixture*'s result.
 - **Shake** modifier – shakes the camera. Under the hood, this modifier uses sine and cosine functions. `Shake` specifies the interval of shake and `Amount` is how much you want the camera to shake. If `Yaw` and `Pitch` are only toggled, there is a special case of camera shake which seems to be most *realistic*.
 - **Math** modifier – allows to modify *camera fixture*'s result via math expressions. See [math expressions](./Math-Expressions) for documentation.
