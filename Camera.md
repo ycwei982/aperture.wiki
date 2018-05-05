@@ -6,7 +6,7 @@
 
 - 位置 (`x`, `y` 和 `z`)
 - 角度 (`yaw`, `pitch` 和 `roll`)
-- *视场角* (FOV)
+- *视场角* （FOV）
 
 **相机配置** 是 *相机关键点* 的列表。他们在地图的 `aperture/cameras` 文件夹或者 `config/aperture/cameras` 以可以被客户端加载的形式保存着。
 
