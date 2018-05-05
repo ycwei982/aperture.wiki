@@ -1,6 +1,6 @@
 欢迎来到Aperture的百科！
 
-> **Aperture** Aperture 是一个让你可以使用GUI来创作（适用于摄影场景或者短片的）高级相机动作的Minecraft mod。
+> **Aperture** 是一个让你可以使用GUI来创作（适用于摄影场景或者短片的）高级相机动作的 Minecraft mod。
 
 这个百科是给 Aperture `1.1` 版本写的。你将在这里了解一些 Aperture 的功能。
 

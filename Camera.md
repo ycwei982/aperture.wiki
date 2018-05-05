@@ -30,20 +30,20 @@
 
 这些是相机调整器的类型：
 
-- **角度** 调整器 – 在 *相机关键点* 最终输出上加入指定的绝对角度值（`偏航`，`俯仰`，adds specified angle values (`yaw`, `pitch`, `roll` and/or `fov`) to *camera fixture*'s result.
-- **Translate** modifier – adds specified coordinates (`x`, `y` and/or `z`) to *camera fixture*'s result.
-- **Shake** modifier – shakes the camera. Under the hood, this modifier uses sine and cosine functions. `Shake` specifies the interval of shake and `Amount` is how much you want the camera to shake. If `Yaw` and `Pitch` are only toggled, there is a special case of camera shake which seems to be most *realistic*.
-- **Math** modifier – allows to modify *camera fixture*'s result via math expressions. See [math expressions](./Math-Expressions) for documentation.
-- **Look** modifier – behaves exactly like look fixture, but allows relative yaw and pitch animation (for example in a path) from *camera fixture*.
-- **Follow** modifier – behaves exactly like follow fixture, but allows relative x, y and z animation from *camera fixture*..
-- **Orbit** modifier – behaves like GoPro orbiting around given entity. You can also specify yaw, pitch and distance. This modifier also allows relative yaw and pitch animation from *camera fixture*.
+- **角度** 调整器 – 在 *相机关键点* 最终输出上加入指定的绝对角度值（`偏航`，`俯仰`，加入指定的参数（`偏航`, `俯仰`, `翻滚` 和/或 `fov`）。
+- **翻译** 调整器 – 在 *相机关键点* 最终输出上加入指定的坐标（`x`，`y` 和/或 `z`）。
+- **摇晃** 调整器 – 摇晃相机。目前的情况下，这个调整器使用的是正弦和余弦函数。`摇晃` 指定了摇晃的频率和你想摇晃的 `数量` 值。如果选择了 `偏航` 和 `俯仰`，这就会让相机看起来最 *真实*。
+- **数学** 调整器 – 允许你使用数学等式调整 *相机关键点* 的最终输出。查看 [数学表达式](./Math-Expressions) 了解更多。
+- **看** 调整器 – 就像个跟着看关键点，不过允许你在 *相机关键点* 上附加偏航和俯仰动画（比如在一段路径上）。
+- **跟踪** 调整器 – 就像个跟着走关键点，不过允许你在 *相机关键点* 上附加 x，y 和 z 动画。
+- **轨道** 调整器 – 就像个 GoPro 环绕给定的实体。你也可以指定偏航，俯仰和距离。这个调整器也允许来自 *相机关键点* 的附加的的偏航和俯仰动作。
 
-## Managing camera profile and its fixtures
+## 管理相机配置和它的关键点
 
-Most of these management stuff is covered in page about **[commands](./Commands)**. However, there are also different **camera** key bindings may be found in the Minecraft's `Options -> Controls`.
+大多数管理的东西已经在 **[命令](./Commands)** 中写了。然而，也有些其他的 **相机** 按键在 Minecraft 的 `选项 -> 控制` 可供设置。
 
-## Precise camera positioning
+## 精准设置相机位置
 
-Aperture provides 10 key bindings and 2 sub-commands for precise camera positioning. From those 10 keybindings, 6 are responsible for positioning across 3 axes in both directions (negative and positive), and 4 are responsible for camera yaw and pitch rotation (also in both directions).
+Aperture 提供 10 个按键和 2 个次级命令用来精准控制相机的位置。这 10 个按键中，6 个用来调整相机在 3 维中的位置（正负方向），4 个用来调整相机的偏航和俯仰（也是两个方向）。
 
-By default those keys aren't configured, you'll have to configure them by yourself. Sub-commands, though, are covered in page dedicated to **[commands](./Commands)** (see `/camera step` and `/camera rotate`).
+默认情况下，这些按键没有被设置。你需要自己去设置。次级命令则在 **[命令](./Commands)** 中描述了（查看 `/camera step` 和 `/camera rotate`）。

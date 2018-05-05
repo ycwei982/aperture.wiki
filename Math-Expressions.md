@@ -105,4 +105,3 @@
 |`sin(x)`|`x` 的正弦。|
 
 如果你对变量和函数有更多的意见，你可以开一个 issue 来描述你想让什么函数或者变量添加到数学表达式中。
-If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
