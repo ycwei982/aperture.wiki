@@ -1,106 +1,108 @@
-This page describes construction of math expressions for math modifier.
+本页面描述对于数学调整器的数学表达式结构。
 
-# Math
+# 数学
 
-Thanks to the math modifier, you can apply math equations to camera fixtures. The syntax of those math equations are quite simple. Math equations constist out of following elements:
+有了数学调整器，你可以在相机关键点上应用数学等式。这些数学等式的语法很简单。数学等式由以下元素组成：
 
+* 常数 – `1`，`2`，`0.5`，`-10.32` 或者其他任何数字
 * Constant values – `1`, `2`, `0.5`, `-10.32` or any other number
-* Operators – addition, subtraction, etc.
-* Variables
-* Groups – a pair of parenthesis which groups calculation
-* Functions – a unit that accepts zero or more inputs (arguments) and returns an output
+* 运算符号 – 加号，减号，等等。
+* 变量
+* 组合 – 一组括号来组合算式
+* 函数 – 一个可以用来接受零个或更多的输入（参数）然后返回一个值
 
-Example of a math expression:
+数学表达式的一个例子：
 
     value + sin((t + pt) / 20) * 0.5
 
-* `20` and `0.5` are constant values
-* `+`, `/` and `*` are operators
-* `value`, `t` and `pt` are variables
-* `(t + pt)` is a group
-* `sin(...)` is a function
+`20` 和 `0.5` 是常数
+*  `+`， `/` 和 `*` 是运算符号
+* `value`， `t` 和 `pt` 是变量
+* `(t + pt)` 是一个组合
+* `sin(...)` 是一个函数
 
-Constant values need no explanation, but other elements do.
+常数无需解释，但其他的元素需要。
 
-## Operators
+## 运算符号 
+数学表达式支持以下的运算符号：
 
-Math expression supports following operators:
-
-|Representation|Precendence value|Description|
+|符号|优先值|解释|
 |--------------|-----------------|-----------|
-|`+`|1|Addition operator|
-|`-`|1|Subtraction operator|
-|`*`|2|Multiplication operator|
-|`/`|2|Division operator|
-|`%`|2|Modulo operator, which is also known as remainder of division (i.e. `21 % 5 = 1`)|
-|`^`|3|Power operator (i.e. `2^4 = 2 * 2 * 2 * 2`, `4^0.5 = sqrt(4) = 2`)|
+|`+`|1|加法运算|
+|`-`|1|减法运算|
+|`*`|2|乘法运算|
+|`/`|2|除法运算|
+|`%`|2|模运算，也称为求余数（比如 `21 % 5 = 1`）|
+|`^`|3|次方运算（比如 `2^4 = 2 * 2 * 2 * 2`，`4^0.5 = sqrt(4) = 2`）|
 
-Besides their own operations, operators also affect the order of calculations. Every operator has its own value of precendence. During the operator comparison, if the precendence value of right operator is greater, then right operator is getting calculated before left operator, otherwise left operator gets executed before right.
+除了他们自己的运算方式，运算符号还可以影响计算的顺序。每个运算符号都有他自己的优先值。在运算符号的对比中，如果右边的运算符号优先值更大，那么右边的计算会比左边的计算先进行，否则就是左边的计算比右边先进行。
 
-Here is an example of how it works. For better comprehension, the end result is getting grouped. An example of right operator having greater precendence value:
+这里是他如何工作的例子。为了更好地比较他们，最终结果是组合了的。一个右边优先值更大，比左边先计算的例子：
 
     1 + 2 * 3
       =
     (1 + (2 * 3))
 
-An example of left operator having greater precendence value:
+一个左边优先值更大，左边先计算的例子：
 
     1 * 2 + 3
       =
     ((1 * 2) + 3)
 
-And finally, an example of both operators having same precendence value:
+最后，一个两个优先值都一样的例子：
 
     1 + 2 + 3
       = 
     ((1 + 2) + 3)
 
-## Variables
+## 变量
 
-Variables allow you to use some values passed by the math modifier. Here is the list of supported variables within math modifier.
 
-### General variables
+变量允许你使用一些会被数学调整器利用的值。这里是一些数学调整器所支持的变量。
 
-* `PI` – Pi (π)
-* `E` – Euler's number
+### 通用变量
 
-### Input
+* `PI` – 圆周率 (π)
+* `E` – 自然数
 
-These variables are directly taken from fixture's result.
+### 输入
 
-* `x` – X coordinate of camera's position.
-* `y` – Y coordinate of camera's position.
-* `z` – Z coordinate of camera's position.
-* `yaw` – camera's yaw.
-* `pitch` – camera's pitch.
-* `roll` – camera's roll.
-* `fov` – camera's Field-Of-View.
-* `value` – this variable is takes whatever value is currently getting processed, based on the toggle bar under math expression textfield. For example, if in math modifier, `Yaw` and `Pitch` are toggled, `value` variable will become first `yaw`, and then `pitch` (consequently).
+这些结果直接从关键点中获得。
 
-### Time and progress
+* `x` – 相机的 X 坐标。
+* `y` – 相机的 Y 坐标。
+* `z` – 相机的 Z 坐标。
+* `yaw` – 相机的偏航。
+* `pitch` – 相机的俯仰。
+* `roll` – 相机的翻滚。
+* `fov` – 相机的视野范围（FOV）。
+* `value` – 这个变量由哪个参数会被调节来决定，基于在调整条上选择了什么。举个例子，如果在数学调整器中，选择了 `偏航` 和  `俯仰`，那么 `value` 变量结果将会是先 `yaw` 然后再是 `pitch`。
 
-These variables below signify of how far the camera playback into the camera profile.
+### 时间和进度
 
-* `t` – how many ticks passed since beginning of camera playback.
-* `o` – how many ticks passed since current camera fixture.
-* `d` – how long (in ticks) current camera fixture is.
-* `pt` – partial tick, basically how far rendering into the update tick (from `0.0` to `1.0`). This variable is needed for interpolation (and smoothing).
-* `p` – sum of `t` and `pt` variables.
+这些变量用于描述摄像机配置播放的进度。
 
-## Groups
+* `t` – 从相机播放开始有多少 tick 经过了。
+* `o` – 从现在的相机关键点有多少 tick 经过了。
+* `d` – 目前的相机关键点 tick 持续时间有多长。
+* `pt` – 部分 tick，简单来说，就是还有多久才能到达下次 tick 更新点（从 `0.0` 到 `1.0`）。这个变量需要在插值（和平滑）的时候使用。
+* `p` – `t` 和 `pt` 变量的和。
 
-Groups are quite simple, they're grouping the calculation and giving that expression a higher precendence value over other operators, so if you need to isolate some calculation, you can group your calculations.
+## 组合
 
-## Functions
+组合非常简单，他们用来组合计算，然后给那个表达式一个更高的优先级，所以如果你需要调整计算顺序，你可以组合你的计算。
 
-With usage of functions you can process variables or constant values into something else. Math modifier supports following functions:
+## 函数
 
-|Name|Description|
+使用函数，你可以把变量和常量转换成另一种东西。数学调整器支持以下函数：
+
+|名字|介绍|
 |----|-----------|
-|`abs(x)`|Absolute value function, basically always returns a positive `x`.|
-|`clamps(x,min,max)`|Limits `x` between `min` and `max`.|
-|`cos(x)`|Cosine of `x`|
-|`floor(x)`|Rounds `x` to bottom (i.e. removing numbers after floating| point). Using `floor(x)` you can derive `round(x) = floort(x + 0.5)` and `ceil(x) = floor(x + 1)`.|
-|`sin(x)`|Sine of `x`|
+|`abs(x)`|绝对值函数，会输出一个正 `x`。|
+|`clamps(x,min,max)`|限制 `x` 在 `min` 和 `max` 的范围。|
+|`cos(x)`|`x` 的余弦。|
+|`floor(x)`|`x` 的向下取整（例子：移除在小数点后的数字）。使用 `floor(x)` 你可以假设 `round(x) = floor(x + 0.5)` 和 `ceil(x) = floor(x + 1)`。|
+|`sin(x)`|`x` 的正弦。|
 
+如果你对变量和函数有更多的意见，你可以开一个 issue 来描述你想让什么函数或者变量添加到数学表达式中。
 If you have any suggestions for variables or functions, feel free to create an issue describing a list of variables/functions you want to be added to math expressions.
